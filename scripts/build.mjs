@@ -260,6 +260,8 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
   // Markdown in assets/ is working notes, not site content.
   if (existsSync(new URL('assets', root))) await cp(new URL('assets', root), new URL('assets', out), { recursive: true, filter: (f) => !f.endsWith('.md') });
   await cp(new URL('fonts', root), new URL('fonts', out), { recursive: true });
+  // Standalone pages (e.g. interview decks) that are not generated from content.json.
+  if (existsSync(new URL('interview', root))) await cp(new URL('interview', root), new URL('interview', out), { recursive: true });
   // Published so the iPhone app can download the same content.
   await writeFile(new URL('content.json', out), raw);
   for (const f of ['CNAME', 'favicon.svg', 'apple-touch-icon.png', 'og.png', 'site.css', 'site.js']) await copyFile(new URL(f, root), new URL(f, out));

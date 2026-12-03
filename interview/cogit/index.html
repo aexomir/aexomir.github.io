@@ -1,0 +1,319 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>Amir Ranjbar: Interview Presentation</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@5.1.0/dist/reveal.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@5.1.0/dist/theme/white.css">
+<style>
+  :root {
+    --bg: #fafaf7;
+    --ink: #1a1a1a;
+    --muted: #6b6b66;
+    --accent: #0b6e4f;
+    --line: #d9d9d2;
+    --track: #ecece6;
+  }
+  .reveal-viewport { background: var(--bg); }
+  .reveal {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, Helvetica, Arial, sans-serif;
+    color: var(--ink);
+    font-size: 34px;
+  }
+  .reveal .slides section { text-align: left; }
+  .reveal h1, .reveal h2, .reveal h3 {
+    font-family: inherit;
+    text-transform: none;
+    color: var(--ink);
+    letter-spacing: -0.02em;
+    font-weight: 700;
+    margin: 0 0 0.5em;
+  }
+  .reveal h1 { font-size: 2.4em; }
+  .reveal h2 { font-size: 1.6em; }
+  .reveal .kicker {
+    color: var(--accent);
+    font-size: 0.55em;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    margin-bottom: 0.8em;
+  }
+  .reveal .sub { color: var(--muted); font-size: 0.8em; margin-top: -0.2em; }
+  .reveal ul { display: block; margin: 0; padding: 0; list-style: none; }
+  .reveal ul li {
+    position: relative;
+    padding-left: 1.1em;
+    margin: 0 0 0.55em;
+    line-height: 1.3;
+  }
+  .reveal ul li::before {
+    content: "";
+    position: absolute;
+    left: 0; top: 0.58em;
+    width: 0.4em; height: 0.4em;
+    background: var(--accent);
+    border-radius: 50%;
+  }
+  .reveal strong { color: var(--accent); font-weight: 600; }
+
+  /* shared: pipeline diagram */
+  .pipe { display: flex; align-items: center; gap: 0.4em; margin: 0.2em 0 1em; }
+  .pipe .node {
+    border: 2px solid var(--ink);
+    border-radius: 10px;
+    padding: 0.4em 0.65em;
+    font-size: 0.6em;
+    font-weight: 600;
+    background: #fff;
+    white-space: nowrap;
+  }
+  .pipe .node.hw { border-color: var(--accent); color: var(--accent); }
+  .pipe .node.test { background: var(--accent); border-color: var(--accent); color: #fff; }
+  .pipe .arrow { color: var(--muted); font-size: 0.7em; }
+
+  /* slide 2: dense bullets */
+  .dense li { font-size: 0.74em; margin-bottom: 0.5em; }
+
+  /* slide 3: result cards */
+  .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  .card {
+    background: #fff;
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    padding: 14px 20px 12px;
+  }
+  .card h3 { font-size: 0.72em; margin: 0 0 0.1em; }
+  .card .tag { color: var(--muted); font-size: 0.47em; margin-bottom: 0.5em; }
+  .card p { font-size: 0.58em; margin: 0 0 0.5em; line-height: 1.3; }
+  .card .cap { color: var(--muted); font-size: 0.45em; margin-top: 0.4em; }
+  .bars .row {
+    display: grid; grid-template-columns: 10.5em 1fr 3.2em;
+    align-items: center; gap: 0.6em;
+    font-size: 0.54em; margin: 0.35em 0;
+  }
+  .bars .row b { font-weight: 600; text-align: right; }
+  .track { height: 0.95em; background: var(--track); border-radius: 6px; overflow: hidden; }
+  .track i { display: block; height: 100%; width: 0; background: var(--accent); border-radius: 6px; }
+  .track.base i { background: #b9b9b0; }
+  .flow { display: flex; align-items: center; gap: 0.2em; font-size: 0.45em; margin: 0.6em 0; white-space: nowrap; }
+  .flow span { border: 1.5px solid var(--ink); border-radius: 8px; padding: 0.3em 0.45em; font-weight: 600; background: #fff; opacity: 0; }
+  .flow span.last { background: var(--accent); border-color: var(--accent); color: #fff; }
+  .flow em { font-style: normal; color: var(--muted); opacity: 0; }
+
+  /* animations only run while the slide is on screen */
+  @keyframes rise { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+  @keyframes grow { to { width: var(--w); } }
+  @keyframes pop  { to { opacity: 1; } }
+  .reveal .present .card { animation: rise .5s ease-out both; animation-delay: calc(var(--i) * .3s); }
+  .reveal .present .track i { animation: grow .9s ease-out forwards; animation-delay: calc(var(--i) * .3s + .5s); }
+  .reveal .present .flow > * { animation: pop .3s forwards; animation-delay: calc(var(--i) * .3s + .5s + var(--k) * .22s); }
+
+
+
+  /* slide 2: two-lane diagram */
+  .diagram { display: flex; flex-direction: column; gap: 14px; margin-bottom: 1em; }
+  .lane { position: relative; }
+  .lane-label { display: block; color: var(--muted); font-size: 0.46em; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; margin-bottom: 0.4em; }
+  .lane .pipe { margin: 0; }
+  .lane.mine { border: 2px dashed var(--accent); border-radius: 14px; padding: 12px 16px 14px; }
+  .lane.mine .lane-label { color: var(--accent); }
+  .diagram .node { font-size: 0.68em; padding: 0.45em 0.75em; }
+  .node small { display: block; font-weight: 400; font-size: 0.78em; color: var(--muted); margin-top: 0.1em; }
+  .node.test small { color: #dff3ea; }
+  .node.fault { border-color: #c2410c; color: #c2410c; }
+  .node.fault small { color: #c2410c; }
+  .vs { color: var(--muted); font-size: 0.55em; font-weight: 600; }
+  .step { opacity: 0; }
+  .reveal .present .step { animation: pop .35s forwards; animation-delay: calc(var(--k) * .22s); }
+  .three { display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px; }
+  .three h3 { font-size: 0.72em; color: var(--accent); margin: 0 0 0.2em; }
+  .three p { font-size: 0.6em; line-height: 1.35; margin: 0; color: var(--ink); }
+
+  /* slide 4: timeline + columns */
+  .timeline { display: flex; align-items: center; margin: 0.2em 0 1.2em; }
+  .timeline .stop { font-size: 0.8em; }
+  .timeline .stop b { display: block; font-size: 1em; }
+  .timeline .stop span { color: var(--muted); font-size: 0.75em; }
+  .timeline .bar { flex: 1; height: 3px; background: var(--accent); margin: 0 1em; position: relative; }
+  .timeline .bar::before, .timeline .bar::after {
+    content: ""; position: absolute; top: -5px;
+    width: 13px; height: 13px; border-radius: 50%; background: var(--accent);
+  }
+  .timeline .bar > span { position: absolute; top: -1.6em; left: 0; right: 0; text-align: center; color: var(--muted); font-size: 0.55em; }
+  .timeline .bar::before { left: -6px; }
+  .timeline .bar::after { right: -6px; }
+  .cols { display: grid; grid-template-columns: 1.15fr 1fr; gap: 48px; }
+  .cols h3 { font-size: 0.7em; margin: 0 0 0.6em; color: var(--accent); }
+  .cols li { font-size: 0.78em; }
+</style>
+</head>
+<body>
+<div class="reveal">
+  <div class="slides">
+
+    <!-- 1 · Who I am -->
+    <section>
+      <div class="kicker">Hello</div>
+      <h1>Amir Ranjbar</h1>
+      <p class="sub">Turin, Italy</p>
+      <ul>
+        <li>MSc in AI &amp; Data Analytics, Politecnico di Torino (2024 – now)</li>
+        <li>BSc in Telecommunications Engineering, Shahid Beheshti University</li>
+        <li>5+ years in software engineering, from mobile developer to senior engineer</li>
+        <li>Currently in MALTO</li>
+        <li>Moving into <strong>applied ML</strong></li>
+      </ul>
+      <aside class="notes">
+        Hi, I'm Amir. I'm doing an MSc in AI at Politecnico di Torino, after a BSc in telecommunications engineering in Iran. I have over five years in software engineering, starting in mobile development and growing into a senior role. Right now I'm part of MALTO. Now I'm moving toward applied machine learning. I'll show you the projects that got me here, starting with one in reinforcement learning.
+      </aside>
+    </section>
+
+    <!-- 2 · RL drone project (merged) -->
+    <section>
+      <div class="kicker">RL project · PoliTO · 2025</div>
+      <h2 style="font-size:1.35em; margin-bottom:.25em">Fault-testing an RL drone policy on edge hardware</h2>
+      <p class="sub" style="margin:0 0 .9em">What happens to a drone's decisions when a bit flips inside its network?</p>
+
+      <div class="diagram">
+        <div class="lane">
+          <span class="lane-label">Deploy</span>
+          <div class="pipe">
+            <div class="node step" style="--k:0">DQN policy · AirSim</div><div class="arrow step" style="--k:1">→</div>
+            <div class="node step" style="--k:2">ONNX</div><div class="arrow step" style="--k:3">→</div>
+            <div class="node step" style="--k:4">TensorRT</div><div class="arrow step" style="--k:5">→</div>
+            <div class="node hw step" style="--k:6">Jetson Nano</div>
+          </div>
+        </div>
+        <div class="lane mine step" style="--k:7">
+          <span class="lane-label">My harness · one layer at a time</span>
+          <div class="pipe">
+            <div class="node step" style="--k:8">Golden run<small>fault-free</small></div>
+            <div class="vs step" style="--k:9">vs</div>
+            <div class="node fault step" style="--k:10">Faulty run<small>bit flip in output or weights</small></div>
+            <div class="arrow step" style="--k:11">→</div>
+            <div class="node test step" style="--k:12">Compare outputs</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="three">
+        <div><h3>Setup</h3><p>DQN trained in AirSim with Stable-Baselines3 and PyTorch. Exported to ONNX and TensorRT.</p></div>
+        <div><h3>My part</h3><p>Layer runner, golden-output comparison and conversion pipeline. Built on an existing open injector, credited.</p></div>
+        <div><h3>Challenge</h3><p>The Nano ships TensorRT 8.x. My conversion scripts target 10. I bridged that gap.</p></div>
+      </div>
+      <aside class="notes">
+        This was my 2025 research project at PoliTO. The question: if a navigation policy runs on a small edge GPU, how do hardware faults change what the drone does? We trained a DQN in AirSim, exported it to ONNX and TensorRT, and ran it on a Jetson Nano. My part was the harness. It runs the network one layer at a time, once fault-free to get a golden output, and once with a bit flip in the output or weights, then compares them. The tricky part was the Nano's older TensorRT, which I had to bridge.
+      </aside>
+    </section>
+
+    <!-- 3 · Other AI projects -->
+    <section>
+      <div class="kicker">Other AI work</div>
+      <h2 style="font-size:1.3em; margin-bottom:.4em">Four projects, four results</h2>
+      <div class="grid">
+
+        <div class="card" style="--i:0">
+          <h3>Semantic correspondence</h3>
+          <div class="tag">DINOv2 · DINOv3 · SAM · PyTorch · InfoNCE</div>
+          <p>Match keypoints across images. Benchmarked three backbones, then fine-tuned the best.</p>
+          <div class="bars">
+            <div class="row"><span>DINOv3 frozen</span><div class="track base"><i style="--w:53.6%;--i:0"></i></div><b>53.6</b></div>
+            <div class="row"><span>After fine-tuning</span><div class="track"><i style="--w:76.4%;--i:0"></i></div><b>76.4</b></div>
+          </div>
+          <div class="cap">PCK@0.1 (%), SPair-71k test, with soft-argmax decoding</div>
+        </div>
+
+        <div class="card" style="--i:1">
+          <h3>Heart disease risk</h3>
+          <div class="tag">XGBoost · Optuna · SHAP · calibration</div>
+          <p>Trained on one hospital, tested unchanged on two others.</p>
+          <div class="bars">
+            <div class="row"><span>Cleveland (test)</span><div class="track"><i style="--w:94.9%;--i:1"></i></div><b>0.949</b></div>
+            <div class="row"><span>Hungary</span><div class="track"><i style="--w:87.6%;--i:1"></i></div><b>0.876</b></div>
+            <div class="row"><span>Switzerland</span><div class="track base"><i style="--w:72%;--i:1"></i></div><b>0.720</b></div>
+          </div>
+          <div class="cap">ROC-AUC, best model per site</div>
+        </div>
+
+        <div class="card" style="--i:2">
+          <h3>Multi-agent test generation</h3>
+          <div class="tag">Ollama · OpenAI API · AST analysis · co-authored paper</div>
+          <p>LLM agents write unit tests. Three set-ups compared on 19 HumanEval functions.</p>
+          <div class="flow">
+            <span style="--i:2;--k:0">1 agent</span><em style="--i:2;--k:1">vs</em>
+            <span style="--i:2;--k:2">3 collaborating</span><em style="--i:2;--k:3">vs</em>
+            <span class="last" style="--i:2;--k:4">2 competing</span>
+          </div>
+          <div class="cap">Competing agents: 20 unique test patterns · scored on coverage and diversity</div>
+        </div>
+
+        <div class="card" style="--i:3">
+          <h3>BitPolito RAG chatbot</h3>
+          <div class="tag">RAG · vector search · LLM</div>
+          <p>An internal chatbot that answers from the team's own documents.</p>
+          <div class="flow">
+            <span style="--i:3;--k:0">Documents</span><em style="--i:3;--k:1">→</em>
+            <span style="--i:3;--k:2">Embeddings</span><em style="--i:3;--k:3">→</em>
+            <span style="--i:3;--k:4">Vector search</span><em style="--i:3;--k:5">→</em>
+            <span style="--i:3;--k:6">LLM</span><em style="--i:3;--k:7">→</em>
+            <span class="last" style="--i:3;--k:8">Answer</span>
+          </div>
+        </div>
+
+      </div>
+      <aside class="notes">
+        Four other projects, each with a result. In semantic correspondence, fine-tuning DINOv3 took matching accuracy on SPair from 54 to 76 percent. In the heart disease study, a model trained at one hospital lost accuracy at the others, which shows why external validation matters. In multi-agent test generation, we compared single, collaborating and competing agents, and I co-authored the paper. And at BitPolito I built a RAG chatbot over internal documents.
+      </aside>
+    </section>
+
+    <!-- 4 · Experience + teamwork (merged) -->
+    <section>
+      <div class="kicker">Experience</div>
+      <h2 style="font-size:1.4em">Delivering at scale, with teams</h2>
+      <div class="timeline">
+        <div class="stop"><b>React Native developer</b><span>Digikala</span></div>
+        <div class="bar"><span>2022 – 2025</span></div>
+        <div class="stop"><b>Senior Software Engineer</b><span>whole mobile platform</span></div>
+      </div>
+      <div class="cols">
+        <div>
+          <h3>Digikala · scale and impact</h3>
+          <ul>
+            <li>Iran's largest e-commerce platform, 40M active users</li>
+            <li>Reusable service architecture adopted by 3 teams and 15+ engineers</li>
+            <li>Fixed recurring memory leaks and rendering issues</li>
+            <li>Cut CPU usage by 30% through profiling</li>
+          </ul>
+        </div>
+        <div>
+          <h3>BitPolito · teamwork</h3>
+          <ul>
+            <li>Student-led innovation team</li>
+            <li>Bilingual (English, Italian), cross-functional team</li>
+            <li>Automated recurring ML workflows and marketing-asset generation</li>
+          </ul>
+        </div>
+      </div>
+      <aside class="notes">
+        Before ML, I spent three years at Digikala, Iran's largest e-commerce platform, with 40 million active users. I started as a React Native developer and became a senior engineer on the whole mobile platform. Three teams and over fifteen engineers adopted the service architecture I built. I fixed recurring memory leaks and rendering issues, and cut CPU usage by thirty percent. At BitPolito I worked with a bilingual, cross-functional team, in English and Italian, and automated their recurring workflows.
+      </aside>
+    </section>
+
+  </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/reveal.js@5.1.0/dist/reveal.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/reveal.js@5.1.0/plugin/notes/notes.js"></script>
+<script>
+  Reveal.initialize({
+    width: 1280, height: 720, margin: 0.06,
+    hash: true, slideNumber: 'c/t', controls: true, progress: true,
+    transition: 'fade', transitionSpeed: 'fast',
+    plugins: [RevealNotes]
+  });
+</script>
+</body>
+</html>
