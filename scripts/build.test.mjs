@@ -2,13 +2,14 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import test from 'node:test';
 
-import { hasCaseStudy, imageSize, renderSite, validate } from './build.mjs';
+import { askData, hasCaseStudy, imageSize, renderSite, validate } from './build.mjs';
 
 const read = (f) => readFileSync(new URL(`../${f}`, import.meta.url), 'utf8');
 const content = JSON.parse(read('content.json'));
 const layout = read('layout.html');
+const homeLayout = read('home.html');
 const sizeOf = () => ({ width: 540, height: 1174 });
-const site = (c = content) => Object.fromEntries(renderSite(c, layout, { year: 2026, sizeOf }).map((p) => [p.path, p.html]));
+const site = (c = content) => Object.fromEntries(renderSite(c, layout, { year: 2026, sizeOf, homeLayout }).map((p) => [p.path, p.html]));
 const caseSlugs = content.projects.filter(hasCaseStudy).map((p) => p.slug);
 const onward = (html) => [...html.matchAll(/<a class="onward" href="([^"]+)"/g)].map((m) => m[1]);
 
@@ -33,14 +34,16 @@ test('the real content.json is valid and renders every page with no placeholder 
 
 test('each page does one job and ends with one step forward: home → projects → case studies → experience → contact', () => {
   const pages = site();
-  assert.deepEqual(onward(pages['/']), ['/projects/']);
+  // Home is the search page: no "next step" link, and every other page is one link away without JavaScript.
+  assert.deepEqual(onward(pages['/']), []);
+  for (const href of ['/projects/', '/experience/', '/contact/']) assert.ok(pages['/'].includes(`<a href="${href}">`), `noscript link to ${href}`);
   assert.deepEqual(onward(pages['/projects/']), caseSlugs.length ? [`/projects/${caseSlugs[0]}/`] : ['/experience/']);
   caseSlugs.forEach((s, i) => assert.deepEqual(onward(pages[`/projects/${s}/`]), [caseSlugs[i + 1] ? `/projects/${caseSlugs[i + 1]}/` : '/experience/'], s));
   assert.deepEqual(onward(pages['/experience/']), ['/contact/']);
   assert.deepEqual(onward(pages['/contact/']), []);
   assert.deepEqual(onward(pages['/404.html']), ['/']);
   // Home is an introduction only; contact details live on the contact page alone.
-  assert.ok(!pages['/'].includes('class="row'));
+  assert.doesNotMatch(pages['/'], /class="row (proj|exp|cert)/);
   for (const [path, html] of Object.entries(pages)) {
     for (const l of content.links) assert.equal(html.includes(`href="${l.href}"`), path === '/contact/', `${l.label} on ${path}`);
   }
@@ -206,4 +209,32 @@ test('image sizes are read from PNG, every WebP flavour and SVG', () => {
   const vp8x = Buffer.alloc(10); vp8x.writeUIntLE(299, 4, 3); vp8x.writeUIntLE(199, 7, 3);
   assert.deepEqual(imageSize(webp('VP8X', vp8x)), { width: 300, height: 200 });
   assert.throws(() => imageSize(Buffer.from('GIF89a')), /unsupported image/);
+});
+
+test('the home page searches everything: one record per role, project, school, language, certificate and link', () => {
+  const data = askData(content);
+  const count = (kind) => data.items.filter((i) => i.kind === kind).length;
+  assert.equal(count('Role'), content.experience.length);
+  assert.equal(count('Education'), (content.education ?? []).length);
+  assert.equal(count('Language'), (content.languages ?? []).length);
+  assert.equal(count('Certificate'), content.certificates.length);
+  assert.equal(count('Link'), content.links.length);
+  assert.equal(data.items.filter((i) => i.study).length, caseSlugs.length);
+  assert.ok(data.items.filter((i) => i.study).every((i) => caseSlugs.some((s) => i.study === `/projects/${s}/`)));
+  assert.equal(data.email, content.links.find((l) => l.href.startsWith('mailto:')).value);
+  // The data sits in a JSON script tag and can never close it.
+  const { c } = copy();
+  c.experience[0].impact = 'x </script><script>alert(1)</script>';
+  const json = site(c)['/'].match(/<script type="application\/json" id="ask-data">(.*?)<\/script>/s)[1];
+  assert.equal(JSON.parse(json).items[0].text, c.experience[0].impact);
+  assert.ok(!json.includes('</script'));
+});
+
+test('the home stories and prompts are plain text in content.json and are validated', () => {
+  const { c } = copy();
+  c.ask.stories.experience = '';
+  c.ask.prompts = ['ok', 3];
+  const errors = validate(c);
+  assert.ok(errors.some((e) => e.includes('ask.stories.experience')));
+  assert.ok(errors.some((e) => e.includes('ask.prompts[1]')));
 });

@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{page.title}}</title>
+<meta name="description" content="{{page.description}}">
+<link rel="canonical" href="https://aexomir.me{{page.path}}">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://aexomir.me{{page.path}}">
+<meta property="og:title" content="{{page.title}}">
+<meta property="og:description" content="{{page.description}}">
+<meta property="og:image" content="https://aexomir.me/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta name="theme-color" content="#0e0d0c">
+<script>
+(function () {
+  // Old single-page links (/#/projects, /#/projects/<slug> …) moved to real pages.
+  var studies = '{{site.studies}}'.split(' ');
+  var m = location.hash.match(/^#\/(\w+)(?:\/([\w-]+))?/);
+  var moved = m && (m[1] === 'projects' && studies.indexOf(m[2]) > -1 ? '/projects/' + m[2] + '/'
+    : { projects: '/projects/', experience: '/experience/', certificates: '/experience/#certificates', contact: '/contact/' }[m[1]]);
+  if (moved) location.replace(moved);
+})();
+</script>
+<link rel="preload" href="/fonts/FamiljenGrotesk-Variable.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/ask.css">
+</head>
+<body>
+<canvas id="bg" aria-hidden="true"></canvas>
+<div class="page" id="page">
+  <header class="top"><b>{{profile.name}}</b><span>{{email}}</span></header>
+  <section class="hero" aria-hidden="false"><div class="hero-in"><h1 id="h1" aria-label="What do you need?"><span class="w"><i style="--i:0">What</i></span> <span class="w"><i style="--i:1">do</i></span> <span class="w"><i style="--i:2">you</i></span> <span class="w"><i style="--i:3">need?</i></span></h1></div></section>
+
+  <form class="field" id="form" autocomplete="off">
+    <label class="sr" for="q">What do you need?</label>
+    <div class="row">
+      <textarea id="q" rows="1" spellcheck="false" placeholder=""></textarea>
+      <span class="tab" aria-hidden="true">Tab</span>
+      <button class="go" type="submit" aria-label="Ask"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+    </div>
+    <div class="rule" aria-hidden="true"></div>
+    <p class="hint" id="hint">Ask in your own words. The page reorders around your answer.</p>
+    <p class="meta" id="meta" aria-live="polite"></p>
+  </form>
+
+  <section class="panel" id="panel" aria-live="polite">
+    <svg class="orb" viewBox="0 0 132 132" aria-hidden="true"><circle class="ring" cx="66" cy="66" r="52"/><circle class="arc" cx="66" cy="66" r="52"/><circle class="dot" cx="66" cy="66" r="9"/></svg>
+    <div><h3 id="ptitle"></h3><p id="ptext"></p><button class="copy" id="copy" type="button" hidden><span id="copytxt">Copy {{email}}</span></button></div>
+  </section>
+  <p class="near-label" id="near"></p>
+  <nav class="cats" id="cats" aria-label="Browse by category"></nav>
+
+  <div class="cathead" id="cathead"><button class="back" id="back" type="button">&larr; Overview</button><h2 id="cattitle"></h2></div>
+  <section class="view" id="view">
+    <p class="prose" id="prose"></p>
+    <div class="map" id="map"><svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><polyline id="trail" pathLength="1" points=""/></svg><div class="axis" id="axis" aria-hidden="true"></div></div>
+    <div class="detail" id="detail" aria-live="polite"><h3 id="dh"></h3><p class="dmeta" id="dm"></p><p class="dtxt" id="dt"></p></div>
+  </section>
+  <ul class="list" id="list"></ul>
+</div>
+
+<noscript>
+  <nav class="ns" aria-label="Pages"><a href="/projects/">Projects</a> <a href="/experience/">Experience</a> <a href="/contact/">Contact</a></nav>
+  <p class="ns">{{profile.intro}}</p>
+</noscript>
+<script type="application/json" id="ask-data"><!-- @data --></script>
+<script src="/ask.js" defer></script>
+</body>
+</html>
