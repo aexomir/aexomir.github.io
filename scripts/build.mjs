@@ -54,6 +54,8 @@ export function validate(c) {
     });
   });
   list('experience').forEach((e, i) => { need(e, ['years', 'role', 'company'], `experience[${i}]`); optText(e, ['impact'], `experience[${i}]`); });
+  optList(c?.education, 'education').forEach((e, i) => { need(e, ['years', 'school', 'degree'], `education[${i}]`); optText(e, ['note'], `education[${i}]`); });
+  optList(c?.languages, 'languages').forEach((l, i) => need(l, ['name', 'level'], `languages[${i}]`));
   list('certificates').forEach((x, i) => { need(x, ['name', 'issuer', 'year'], `certificates[${i}]`); optUrl(x?.url, `certificates[${i}]`); });
   list('links').forEach((l, i) => {
     need(l, ['label', 'value', 'href'], `links[${i}]`);
@@ -140,6 +142,14 @@ function experienceBody(c) {
   <div class="list">
   ${c.experience.map((e) => `<div class="row exp"><span class="yr">${esc(e.years)}</span><div><h2>${esc(e.role)}</h2><p class="co">${esc(e.company)}</p>${text(e.impact) ? `<p>${esc(e.impact.trim())}</p>` : ''}</div></div>`).join('\n  ')}
   </div>
+  ${(c.education ?? []).length ? `<section class="sec" id="education" aria-labelledby="edu">
+    <div class="sec-head"><h2 class="lbl" id="edu">Education</h2></div>
+    ${c.education.map((e) => `<div class="row cert"><span class="name">${esc(e.degree)}</span><span class="sub">${esc(e.school)}</span><span class="yr">${esc(e.years)}</span><span></span></div>${text(e.note) ? `<p class="note">${esc(e.note.trim())}</p>` : ''}`).join('\n    ')}
+  </section>` : ''}
+  ${(c.languages ?? []).length ? `<section class="sec" id="languages" aria-labelledby="langs">
+    <div class="sec-head"><h2 class="lbl" id="langs">Languages</h2></div>
+    ${c.languages.map((l) => `<div class="row cert"><span class="name">${esc(l.name)}</span><span class="sub">${esc(l.level)}</span><span></span><span></span></div>`).join('\n    ')}
+  </section>` : ''}
   <section class="sec" id="certificates" aria-labelledby="certs">
     <div class="sec-head"><h2 class="lbl" id="certs">Certificates</h2></div>
     ${c.certificates.map((x) => `<div class="row cert"><span class="name">${esc(x.name)}</span><span class="sub">${esc(x.issuer)}</span><span class="yr">${esc(x.year)}</span>${x.url ? `<a href="${esc(x.url)}">${x.url.includes('github.com') ? 'Repo' : 'Verify'} ↗</a>` : '<span></span>'}</div>`).join('\n    ')}

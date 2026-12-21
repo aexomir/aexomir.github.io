@@ -3,8 +3,8 @@
     "name": "Amir Ranjbar",
     "title": "Software Engineer · React Native & ML",
     "description": "Amir Ranjbar builds fast, reliable React Native apps, most recently at Digikala (40M active users), and studies AI at Politecnico di Torino. Projects, experience and contact.",
-    "intro": "I build fast, reliable mobile apps with React Native, most recently at Digikala, Iran's largest e-commerce platform with 40M active users. Now I'm doing an MSc in AI at Politecnico di Torino, working on LLM systems and on-device ML.",
-    "currently": "MSc AI · Politecnico di Torino",
+    "intro": "I build fast, reliable mobile apps with React Native, most recently at Digikala, Iran's largest e-commerce platform with 40M active users. Now I'm doing an MSc in AI and Data Analytics at Politecnico di Torino, researching generative AI with MALTO and working on LLM systems and on-device ML.",
+    "currently": "ML researcher · MALTO, Politecnico di Torino",
     "city": "Turin",
     "timeZone": "Europe/Rome",
     "status": "Open to new roles"
@@ -289,26 +289,82 @@
           "value": "Tooling for embedded devices"
         }
       ]
+    },
+    {
+      "slug": "digikala-app",
+      "name": "Digikala app",
+      "type": "Apps",
+      "year": "2022 — 2025",
+      "summary": "Iran's largest e-commerce app, with 40M active users. I rebuilt the Discovery pages, designed the reusable Widget-Service architecture, and cut CPU usage by 30%.",
+      "facts": [
+        {
+          "label": "Role",
+          "value": "Mobile developer, then senior engineer"
+        },
+        {
+          "label": "Users",
+          "value": "40M active"
+        },
+        {
+          "label": "Stack",
+          "value": "React Native · New Architecture · Turbo Modules"
+        },
+        {
+          "label": "Impact",
+          "value": "Feature delivery −80% · CPU −30%"
+        }
+      ]
+    },
+    {
+      "slug": "mymci-app",
+      "name": "MyMCI app",
+      "type": "Apps",
+      "year": "2023 — 2024",
+      "summary": "The operator-services app for MCI (Hamrah-e-Aval) subscribers, among the top 5 apps by installs in Iran. I led its 5-engineer mobile team.",
+      "facts": [
+        {
+          "label": "Role",
+          "value": "Mobile team lead"
+        },
+        {
+          "label": "Team",
+          "value": "5 engineers"
+        },
+        {
+          "label": "Delivery",
+          "value": "3 major releases in 12 months, zero critical rollbacks"
+        },
+        {
+          "label": "Security",
+          "value": "SSL pinning · MITM protection · root detection"
+        }
+      ]
     }
   ],
   "experience": [
     {
-      "years": "2025 — Now",
-      "role": "Machine Learning Engineer (Part-Time)",
+      "years": "2026 — Now",
+      "role": "Machine Learning Researcher",
+      "company": "MALTO",
+      "impact": "Active challenger of MALTO, Politecnico di Torino's university machine learning team, working on generative AI research and applied ML projects. Contributing to research initiatives and machine learning competitions, with a focus on practical implementation of state-of-the-art models."
+    },
+    {
+      "years": "2025 — 2026",
+      "role": "Artificial Intelligence Researcher",
       "company": "BitPolito",
-      "impact": "Built a RAG pipeline over internal documents, with embedding-based vector search feeding an LLM, to power an internal chatbot. Automated recurring ML workflows and marketing-asset generation for a bilingual, cross-functional team."
+      "impact": "Built a RAG pipeline over internal documents, with embedding-based vector search connected to an LLM, to power an internal chatbot. Automated recurring ML workflows and marketing-asset generation for a cross-functional team."
     },
     {
       "years": "2023 — 2024",
-      "role": "Mobile Team Lead (Contract)",
+      "role": "Mobile Application Team Lead",
       "company": "MyMCI",
-      "impact": "Led the mobile team on the MyMCI app."
+      "impact": "Led a 5-engineer mobile team on MyMCI, the operator-services app for MCI (Hamrah-e-Aval) subscribers, alongside my role at Digikala. Shipped three major releases in twelve months with zero critical rollbacks, cut release time 40% with CI/CD on GitHub Actions, and hardened the app with SSL pinning, MITM protection and root detection."
     },
     {
       "years": "2022 — 2025",
       "role": "Senior Software Engineer",
       "company": "Digikala",
-      "impact": "Iran's largest e-commerce platform, 40M active users. Built a reusable service architecture adopted by 3 product teams and 15+ engineers, and profiled and fixed recurring memory leaks and rendering issues, cutting app-wide CPU usage by 30%."
+      "impact": "Iran's largest e-commerce platform, 40M active users. Joined as a mobile developer in 2022 and became senior engineer in 2023. Designed a reusable Widget-Service architecture adopted by 3 product teams, which cut feature-delivery time by 80%. Shipped Turbo Modules on the New Architecture (25% faster), cut build time 20% with Repack module federation, and co-built an internal App Center used by 15+ engineers. Fixed recurring memory leaks and re-renders, cutting CPU usage by 30%."
     },
     {
       "years": "2022",
@@ -318,30 +374,50 @@
     {
       "years": "2021 — 2022",
       "role": "Mobile Application Developer",
-      "company": "Agileful"
+      "company": "Agileful",
+      "impact": "Agile software consultancy in Berlin. Rolled out CodePush deployments with automated testing (release frequency up about 15%), rebuilt core animations with Reanimated and Lottie (session length up 25%), and introduced TDD on legacy modules, reaching 80%+ unit test coverage."
     },
     {
       "years": "2019 — 2021",
       "role": "React Native Developer",
-      "company": "EasyMotionSkin"
+      "company": "EasyMotionSkin",
+      "impact": "A sports-club app for booking mentors, private chat, meal plans and progress tracking. Cut app size 70% by refactoring the legacy codebase, built face and biometric authentication for eKYC, and architected the Firebase and APNS push pipeline (D7 retention up 60%)."
+    },
+    {
+      "years": "2019 — 2020",
+      "role": "React Native Developer",
+      "company": "Freelance",
+      "impact": "Started out as a freelance React Native developer, built mini projects with its libraries, and learned testing with Jest and Enzyme."
     }
   ],
   "certificates": [
     {
       "name": "MLOps Specialization",
       "issuer": "Duke University · Coursera",
-      "year": "In progress",
+      "year": "2026",
       "url": ""
     },
     {
-      "name": "MCP: Build Rich Context AI Apps with Anthropic",
-      "issuer": "DeepLearning.AI",
+      "name": "Claude Code in Action",
+      "issuer": "Anthropic",
       "year": "2026",
-      "url": "https://github.com/aexomir/mcp-engineering"
+      "url": ""
     },
     {
-      "name": "Neural Networks and Deep Learning",
-      "issuer": "DeepLearning.AI",
+      "name": "LLM Engineering: Master AI, Large Language Models & Agents",
+      "issuer": "Udemy",
+      "year": "2025",
+      "url": ""
+    },
+    {
+      "name": "OWASP TOP 10",
+      "issuer": "Voorivex Academy",
+      "year": "2024",
+      "url": ""
+    },
+    {
+      "name": "Deep Learning Specialization",
+      "issuer": "DeepLearning.AI · Coursera",
       "year": "2022",
       "url": ""
     }
@@ -376,5 +452,43 @@
       "contactSheet": true,
       "liveClock": true
     }
-  }
+  },
+  "education": [
+    {
+      "years": "2026 — 2027",
+      "school": "Linköping University",
+      "degree": "Visiting Researcher, Generative AI",
+      "note": ""
+    },
+    {
+      "years": "2024 — Now",
+      "school": "Politecnico di Torino",
+      "degree": "MSc, Artificial Intelligence and Data Analytics",
+      "note": ""
+    },
+    {
+      "years": "2018 — 2022",
+      "school": "Shahid Beheshti University",
+      "degree": "BSc, Electrical Engineering (Telecommunications)",
+      "note": "Ranked in the top 0.5% of the national university entrance exam, among 180,000 participants."
+    }
+  ],
+  "languages": [
+    {
+      "name": "Persian",
+      "level": "Native"
+    },
+    {
+      "name": "English",
+      "level": "Full professional"
+    },
+    {
+      "name": "Italian",
+      "level": "Limited working"
+    },
+    {
+      "name": "German",
+      "level": "Limited working"
+    }
+  ]
 }
