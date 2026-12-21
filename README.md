@@ -19,10 +19,8 @@ flowchart LR
 
 ## Details worth knowing
 
-- **One tone.** Blush paper, cocoa ink and a single tomato accent. Headings and interface text are Bricolage, reading text is Newsreader, and a handwritten face (Reenie Beanie) appears only in small margin notes. All three are self-hosted under the SIL Open Font License.
-- **The home demo.** The two photos are joined by a dotted string: move over the left one and the same spot is marked on the right. The matches are hand-placed landmark pairs smoothed with a thin-plate spline (see `site.js`); swap in real matcher output before publishing. Photos are from Unsplash.
 - **Page transitions.** These are cross-document view transitions: the page crossfades, the header stays put, and a project's title moves between the list and its case study. Browsers without support navigate normally, and reduced-motion settings turn the transitions off.
-- **No layout shift.** Fonts are self-hosted and preloaded. Image sizes are read from the files at build time, and the demo photos have fixed sizes.
+- **No layout shift.** Geist is self-hosted and preloaded. Image sizes are read from the files at build time. The name's hover effect reserves each letter's widest width, so it never reflows the line.
 - **Remote control for the app.** The `app` section of `content.json` drives a maintenance banner, an update notice and feature switches. Buttons in Pages CMS publish an over-the-air update or build for TestFlight (setup is in the [app README](https://github.com/aexomir/portfolio-app#pipeline-setup-one-time)).
 
 ## Run it
@@ -33,4 +31,4 @@ node scripts/build.mjs
 python3 -m http.server 4173 -d _site    # http://localhost:4173
 ```
 
-Pages use root paths, so open them through a server rather than as files. The fonts are under the SIL Open Font License ([`fonts/OFL.txt`](fonts/OFL.txt)).
+Pages use root paths, so open them through a server rather than as files. Geist is under the SIL Open Font License ([`fonts/OFL.txt`](fonts/OFL.txt)).
