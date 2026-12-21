@@ -490,5 +490,26 @@
       "name": "German",
       "level": "Limited working"
     }
-  ]
+  ],
+  "ask": {
+    "prompts": [
+      "what is Chrona?",
+      "what did you do at Digikala?",
+      "what's your best result?",
+      "what are you working on now?",
+      "experience with LLM agents",
+      "tell me about the drone project",
+      "what did you build at BitPolito?",
+      "show me your research",
+      "paste a job description",
+      "your thesis, in one line"
+    ],
+    "stories": {
+      "experience": "I started in 2019 as a React Native developer, doing [[Freelance]] work and building for [[EasyMotionSkin]]. In 2021 I moved to [[Agileful]] in Berlin, and in 2022 I did an IoT internship at [[Ganje]]. That same year I joined [[Digikala]], became a senior engineer in 2023 and stayed until 2025. From 2023 I also led the mobile team at [[MyMCI]]. Since 2025 I have moved into AI research, first at [[BitPolito]] and now at [[MALTO]].",
+      "education": "I did my BSc in electrical engineering (telecommunications) at [[Shahid Beheshti University]] in Tehran, finishing in 2022. In 2024 I started an MSc in AI and data analytics at [[Politecnico di Torino]], and since September 2026 I am a visiting researcher in generative AI at [[Linköping University]].",
+      "certificates": "I keep learning on the side. I finished the [[Deep Learning Specialization]] in 2022, the [[OWASP TOP 10]] course in 2024 and [[LLM Engineering: Master AI, Large Language Models & Agents]] in 2025. In 2026 I completed the [[MLOps Specialization]] and [[Claude Code in Action]].",
+      "languages": "I speak [[Persian]] natively and [[English]] at a full professional level. My [[Italian]] and [[German]] are at a limited working level.",
+      "contact": "The quickest way to reach me is [[Email]]. You can also find me on [[GitHub]] and [[LinkedIn]]."
+    }
+  }
 }

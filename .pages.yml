@@ -179,6 +179,23 @@ content:
             required: true
             pattern: { regex: "^(https://|mailto:)\\S+$", message: "Use https://… or mailto:…" }
 
+      - name: ask
+        label: Home page search
+        type: object
+        description: "The home page is a search box. These are the example questions it types and the short stories on each category."
+        fields:
+          - { name: prompts, label: Example questions, type: string, list: true, description: "Typed one by one in the search box, for example what is Chrona?" }
+          - name: stories
+            label: Category stories
+            type: object
+            description: "Put [[double brackets]] around the exact name of an item, such as [[Digikala]], to make it hoverable."
+            fields:
+              - { name: experience, label: Professional experience, type: text }
+              - { name: education, label: Education, type: text }
+              - { name: certificates, label: Certificates, type: text }
+              - { name: languages, label: Languages, type: text }
+              - { name: contact, label: Contact, type: text }
+
       - name: app
         label: App status
         type: object

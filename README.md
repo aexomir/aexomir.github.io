@@ -20,7 +20,7 @@ flowchart LR
 ## Details worth knowing
 
 - **Page transitions.** These are cross-document view transitions: the page crossfades, the header stays put, and a project's title moves between the list and its case study. Browsers without support navigate normally, and reduced-motion settings turn the transitions off.
-- **No layout shift.** Geist is self-hosted and preloaded. Image sizes are read from the files at build time. The name's hover effect reserves each letter's widest width, so it never reflows the line.
+- **No layout shift.** Familjen Grotesk is self-hosted and preloaded. Image sizes are read from the files at build time.
 - **Remote control for the app.** The `app` section of `content.json` drives a maintenance banner, an update notice and feature switches. Buttons in Pages CMS publish an over-the-air update or build for TestFlight (setup is in the [app README](https://github.com/aexomir/portfolio-app#pipeline-setup-one-time)).
 
 ## Run it

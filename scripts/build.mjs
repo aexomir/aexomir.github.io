@@ -56,6 +56,10 @@ export function validate(c) {
   list('experience').forEach((e, i) => { need(e, ['years', 'role', 'company'], `experience[${i}]`); optText(e, ['impact'], `experience[${i}]`); });
   optList(c?.education, 'education').forEach((e, i) => { need(e, ['years', 'school', 'degree'], `education[${i}]`); optText(e, ['note'], `education[${i}]`); });
   optList(c?.languages, 'languages').forEach((l, i) => need(l, ['name', 'level'], `languages[${i}]`));
+  if (c?.ask != null) {
+    optList(c.ask.prompts, 'ask.prompts').forEach((t, i) => { if (!text(t)) errors.push(`ask.prompts[${i}] must be text`); });
+    for (const [k, v] of Object.entries(c.ask.stories ?? {})) if (!text(v)) errors.push(`ask.stories.${k} must be text`);
+  }
   list('certificates').forEach((x, i) => { need(x, ['name', 'issuer', 'year'], `certificates[${i}]`); optUrl(x?.url, `certificates[${i}]`); });
   list('links').forEach((l, i) => {
     need(l, ['label', 'value', 'href'], `links[${i}]`);
@@ -98,22 +102,30 @@ const paperLink = (p) => (p.paper ? `<a class="ul" href="${esc(p.paper)}">Paper 
 // Every page ends by pointing to the next step of the journey: home → projects → case studies → experience → contact.
 const onward = (href, label, kicker = 'Next') => `<a class="onward" href="${href}"><span class="lbl">${kicker}</span><span>${esc(label)} <span class="arrow">→</span></span></a>`;
 
-function homeBody(c) {
-  // Spaces stay out of the weight wave: a space gets narrower as it gets bolder, which would reflow the name.
-  const letters = [...c.profile.name].map((ch, i) => (ch === ' ' ? ' '
-    : `<span class="l" data-c="${esc(ch)}" style="--i:${i}"><span>${esc(ch)}</span></span>`)).join('');
-  return `<section class="home">
-  <div>
-    <p class="lbl kicker">${esc(c.profile.title)}</p>
-    <h1 class="hero" aria-label="${esc(c.profile.name)}"><span aria-hidden="true">${letters}</span></h1>
-  </div>
-  <div class="intro">
-    <div class="now"><div><span class="lbl">Currently</span><span>${esc(c.profile.currently)}</span></div><div><span class="lbl">Status</span><span class="status"><i></i>${esc(c.profile.status)}</span></div></div>
-    <p>${esc(c.profile.intro)}</p>
-  </div>
-  ${onward('/projects/', 'See my work', 'Start here')}
-</section>`;
+const startYear = (y) => Math.min(...((y || '').match(/\d{4}/g) || [9999]).map(Number));
+const lastYear = (y) => (/now/i.test(y) ? 9999 : Math.max(...((y || '').match(/\d{4}/g) || [0]).map(Number)));
+const mailLink = (c) => c.links.find((l) => /^mailto:/.test(l.href));
+
+/** What the home page searches: every role, project, school, certificate, language and link, as plain records. */
+export function askData(c) {
+  const items = [
+    ...c.experience.map((e) => ({ title: e.company, sub: e.role, year: e.years, text: e.impact || '', kind: 'Role', order: lastYear(e.years) })),
+    ...(c.education ?? []).map((e, i) => ({ title: e.school, sub: e.degree, year: e.years, text: e.note || '', kind: 'Education', order: 1000 - i })),
+    ...(c.languages ?? []).map((l, i) => ({ title: l.name, sub: l.level, year: '', text: '', kind: 'Language', order: 3000 - i })),
+    ...c.projects.map((p) => ({
+      title: p.name, sub: p.type, year: p.year, text: p.summary, facts: (p.facts ?? []).map((f) => f.value).join(' '), kind: p.type,
+      order: lastYear(p.year), start: startYear(p.year), ...(hasCaseStudy(p) ? { study: `/projects/${p.slug}/` } : {}),
+    })),
+    ...c.certificates.map((x, i) => ({ title: x.name, sub: x.issuer, year: x.year, text: '', kind: 'Certificate', order: 5000 - i, ...(x.url ? { href: x.url } : {}) })),
+    ...c.links.map((l, i) => ({ title: l.label, sub: l.value, year: '', text: '', kind: 'Link', order: 4000 - i, ...(/^https/.test(l.href) ? { href: l.href } : {}) })),
+  ];
+  const used = TYPES.filter((t) => c.projects.some((p) => p.type === t));
+  const types = [...used.filter((t) => t === 'Research'), ...used.filter((t) => t !== 'Research')];
+  return { items, types, prompts: (c.ask?.prompts ?? []).filter(text), stories: c.ask?.stories ?? {}, email: mailLink(c)?.value ?? '' };
 }
+
+// The home page is the search page (home.html); its data goes in as JSON, with < escaped so it can never close the script tag.
+const homeJson = (c) => JSON.stringify(askData(c)).replace(/</g, '\\u003c');
 
 function projectsBody(c) {
   const used = TYPES.filter((t) => c.projects.some((p) => p.type === t));
@@ -222,14 +234,15 @@ const fill = (template, data, blocks) => template
  * sizeOf(src) returns { width, height } for an image under assets/.
  * Throws on invalid content or a layout placeholder with no value.
  */
-export function renderSite(content, layout, { year = new Date().getFullYear(), sizeOf }) {
+export function renderSite(content, layout, { year = new Date().getFullYear(), sizeOf, homeLayout }) {
+  if (!homeLayout) throw new Error('renderSite needs the home layout (home.html)');
   const errors = validate(content);
   if (errors.length) throw new Error(`content.json is invalid:\n- ${errors.join('\n- ')}`);
   const c = content;
   const name = c.profile.name;
   const studies = c.projects.filter(hasCaseStudy);
   const pages = [
-    { path: '/', section: '', title: `${name} · ${c.profile.title}`, description: c.profile.description, body: homeBody(c) },
+    { path: '/', section: '', title: `${name} · ${c.profile.title}`, description: c.profile.description, home: true },
     { path: '/projects/', section: '/projects/', title: `Projects · ${name}`, description: `Apps and research projects by ${name}, with case studies.`, body: projectsBody(c) },
     // Case studies read as a chain; the last one hands over to Experience.
     ...studies.map((p, i) => ({
@@ -247,6 +260,7 @@ export function renderSite(content, layout, { year = new Date().getFullYear(), s
       const current = href === page.path ? ' aria-current="page"' : href === page.section ? ' aria-current="true"' : '';
       return `<a href="${href}"${current}>${label}</a>`;
     }).join('\n      ');
+    if (page.home) return { path: page.path, html: fill(homeLayout, { page, profile: c.profile, site, year, email: mailLink(c)?.value ?? '' }, { data: homeJson(c) }) };
     return { path: page.path, html: fill(layout, { page, profile: c.profile, site, year }, { nav, body: page.body }) };
   });
 }
@@ -261,7 +275,7 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
     if (!existsSync(file)) throw new Error(`image ${src} does not exist`);
     try { return imageSize(readFileSync(file)); } catch (e) { throw new Error(`image ${src}: ${e.message}`); }
   };
-  const pages = renderSite(JSON.parse(raw), await readFile(new URL('layout.html', root), 'utf8'), { sizeOf });
+  const pages = renderSite(JSON.parse(raw), await readFile(new URL('layout.html', root), 'utf8'), { sizeOf, homeLayout: await readFile(new URL('home.html', root), 'utf8') });
   for (const { path, html } of pages) {
     const file = new URL(path.endsWith('/') ? `.${path}index.html` : `.${path}`, out);
     await mkdir(new URL('.', file), { recursive: true });
@@ -274,6 +288,6 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
   if (existsSync(new URL('interview', root))) await cp(new URL('interview', root), new URL('interview', out), { recursive: true });
   // Published so the iPhone app can download the same content.
   await writeFile(new URL('content.json', out), raw);
-  for (const f of ['CNAME', 'favicon.svg', 'apple-touch-icon.png', 'og.png', 'site.css', 'site.js']) await copyFile(new URL(f, root), new URL(f, out));
+  for (const f of ['CNAME', 'favicon.svg', 'apple-touch-icon.png', 'og.png', 'site.css', 'site.js', 'ask.css', 'ask.js']) await copyFile(new URL(f, root), new URL(f, out));
   console.log(`Built _site/ with ${pages.length} pages.`);
 }
