@@ -96,20 +96,54 @@ const paperLink = (p) => (p.paper ? `<a class="ul" href="${esc(p.paper)}">Paper 
 // Every page ends by pointing to the next step of the journey: home → projects → case studies → experience → contact.
 const onward = (href, label, kicker = 'Next') => `<a class="onward" href="${href}"><span class="lbl">${kicker}</span><span>${esc(label)} <span class="arrow">→</span></span></a>`;
 
+// Hero photos (Unsplash, free to use). Both are 400×600; the sizes are fixed so the page never shifts while they load.
+const HERO = [
+  ['cat-front', 'A grey tabby cat with yellow eyes, facing the camera.'],
+  ['cat-side', 'A grey striped cat with large ears, looking to the left.'],
+];
+const heroImg = ([name, alt]) => `<img src="/assets/hero/${name}.jpg" alt="${esc(alt)}" width="400" height="600" decoding="async" draggable="false">`;
+
 function homeBody(c) {
-  // Spaces stay out of the weight wave: a space gets narrower as it gets bolder, which would reflow the name.
-  const letters = [...c.profile.name].map((ch, i) => (ch === ' ' ? ' '
-    : `<span class="l" data-c="${esc(ch)}" style="--i:${i}"><span>${esc(ch)}</span></span>`)).join('');
+  const study = c.projects.find((p) => p.slug === 'semantic-correspondence' && hasCaseStudy(p));
   return `<section class="home">
-  <div>
-    <p class="lbl kicker">${esc(c.profile.title)}</p>
-    <h1 class="hero" aria-label="${esc(c.profile.name)}"><span aria-hidden="true">${letters}</span></h1>
+  <div class="home-text">
+    <p class="hand hi" aria-hidden="true">hi, I’m</p>
+    <h1 class="hero">${esc(c.profile.name)}</h1>
+    <p class="role">${esc(c.profile.title)}</p>
+    <p class="intro">${esc(c.profile.intro)}</p>
+    <p class="now"><span>${esc(c.profile.currently)}, ${esc(c.profile.city)}</span><span class="tag">${esc(c.profile.status)}</span></p>
+    ${onward('/projects/', 'See my work', 'Start here')}
   </div>
-  <div class="intro">
-    <div class="now"><div><span class="lbl">Currently</span><span>${esc(c.profile.currently)}</span></div><div><span class="lbl">Status</span><span class="status"><i></i>${esc(c.profile.status)}</span></div></div>
-    <p>${esc(c.profile.intro)}</p>
-  </div>
-  ${onward('/projects/', 'See my work', 'Start here')}
+  <figure class="demo" data-demo>
+    <div class="stage">
+      <div class="print print-a">
+        <div class="photo" data-a tabindex="0" role="group" aria-label="Photo of a cat. Move the pointer over it, or use the arrow keys, to choose a point. The same point is marked on the second photo.">
+          ${heroImg(HERO[0])}
+          <span class="ring" data-ring-a></span>
+        </div>
+        <p class="hand cap" aria-hidden="true">move over me</p>
+      </div>
+      <div class="print print-b">
+        <div class="photo" data-b>
+          ${heroImg(HERO[1])}
+          <span class="grid" data-grid></span>
+          <span class="cell" data-cell></span>
+          <span class="ring" data-ring-b></span>
+          <span class="hand part" data-part aria-hidden="true"></span>
+        </div>
+        <p class="hand cap" aria-hidden="true">same spot, other cat</p>
+      </div>
+      <svg class="link" data-link aria-hidden="true"><path d=""></path></svg>
+    </div>
+    <div class="demo-ctl">
+      <div class="seg" role="group" aria-label="How the match is picked">
+        <button type="button" data-mode="soft" aria-pressed="true">Soft match</button>
+        <button type="button" data-mode="hard" aria-pressed="false">Hard match</button>
+      </div>
+      <p class="mode-note" data-mode-note></p>
+    </div>
+    <figcaption>Photos by Nabih E. Navarro and Andreia Oliveira on Unsplash. The matches in this preview are placed by hand.${study ? ` <a class="ul" href="/projects/${esc(study.slug)}/">How the real matcher works →</a>` : ''}</figcaption>
+  </figure>
 </section>`;
 }
 
@@ -190,7 +224,7 @@ function caseStudyBody(p, next, sizeOf) {
   ${CASE.map(([k, title]) => section(title, paras(cs[k]))).join('\n  ')}
   </div>
   ${figures}
-  ${text(cs.retrospective) ? `<div class="story">${section('What I’d do differently', paras(cs.retrospective))}</div>` : ''}
+  ${text(cs.retrospective) ? `<div class="story retro">${section('What I’d do differently', paras(cs.retrospective))}</div>` : ''}
   ${next ? onward(`/projects/${esc(next.slug)}/`, next.name, 'Next case study') : onward('/experience/', 'Experience')}
 </article>`;
 }
