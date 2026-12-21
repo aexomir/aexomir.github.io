@@ -87,6 +87,7 @@ nav a:hover,nav a[aria-current]{color:var(--ink);text-decoration-color:var(--acc
 .exp .co{margin-top:4px;font-size:15px;color:var(--muted)}
 .exp p{margin-top:12px;max-width:640px;font-size:15px;line-height:1.6;text-wrap:pretty}
 .cert{grid-template-columns:minmax(0,1fr) 260px 96px 64px}
+.note{margin:-4px 0 18px;max-width:640px;font-size:14px;color:var(--muted)}
 .cert a{font:400 12px "Geist Mono",monospace;color:var(--muted);text-align:right}
 
 /* case study */

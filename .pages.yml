@@ -122,6 +122,30 @@ content:
           - { name: company, label: Company, type: string, required: true }
           - { name: impact, label: Impact, type: text, description: "Optional. One or two sentences on what you changed, with numbers." }
 
+      - name: education
+        label: Education
+        type: object
+        list:
+          collapsible:
+            collapsed: true
+            summary: "{years} · {degree} · {school}"
+        fields:
+          - { name: years, label: Years, type: string, required: true, description: "For example 2024 — Now." }
+          - { name: school, label: School, type: string, required: true }
+          - { name: degree, label: Degree or role, type: string, required: true }
+          - { name: note, label: Note, type: text, description: "Optional. One line, such as an honour." }
+
+      - name: languages
+        label: Languages
+        type: object
+        list:
+          collapsible:
+            collapsed: true
+            summary: "{name} · {level}"
+        fields:
+          - { name: name, label: Language, type: string, required: true }
+          - { name: level, label: Level, type: string, required: true }
+
       - name: certificates
         label: Certificates
         type: object
